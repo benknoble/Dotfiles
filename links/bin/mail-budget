@@ -11,6 +11,7 @@ cat >~/code/finance/budget.html <<EOF
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   </head>
   <body>
+    <p>Last updated: $(date -R)</p>
     <pre style="font-family: Courier New, monospace;">
 $(cd ~/code/finance/ && make monthly-budget "$@")
     </pre>
