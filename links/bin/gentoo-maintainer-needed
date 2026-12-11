@@ -1,0 +1,43 @@
+#! /usr/bin/python
+# credit: https://gist.github.com/ekohl/541167 and https://gist.github.com/42nd-chris/8532163
+# no license provided
+
+# /// script
+# dependencies = [
+#   "urllib3",
+#   "beautifulsoup4",
+# ]
+# ///
+
+import portage
+import re
+from urllib.request import urlopen
+from bs4 import BeautifulSoup
+
+# Make a list of orphaned packages by parsing xml with BeautifulSoup
+url = 'https://qa-reports.gentoo.org/output/maintainer-needed.html'
+href_pat = re.compile('https?://packages.gentoo.org')
+
+orphan_page = urlopen(url)
+soup = BeautifulSoup(orphan_page, features='lxml')
+orphan_page.close()
+table = soup.find('table')
+orphan_links = table.find_all('a', href=href_pat)
+orphans = set(a.text for a in orphan_links)
+
+# Build a list of packages that are installed
+vartree = portage.db[portage.root]['vartree']
+installed = set(vartree.dbapi.cp_all())
+
+# Print list of all orphans that are installed
+packages = sorted(orphans.intersection(installed))
+
+# Python 2.6 requires the '0' in between curly braces to work
+if packages:
+    print('The following {0} installed package(s) need a maintainer'.format(len(packages)))
+    for package in packages:
+        print('- {0}'.format(str(package)))
+    exit(1)
+else:
+    print('All installed packages have a maintainer :)')
+    exit(0)
