@@ -18,7 +18,7 @@ export MANWIDTH=$((COLUMNS < 80 ? COLUMNS : 80))
 export LSCOLORS="gxfxcxdxbxegedabagacad"
 
 # use less on any system
-export LESS="RWi"
+export LESS="RWiM"
 export PAGER="less"
 
 export PYTHONSTARTUP=~/.pythonrc
