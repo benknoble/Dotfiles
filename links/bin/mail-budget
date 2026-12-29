@@ -13,7 +13,12 @@ cat >~/code/finance/budget.html <<EOF
   <body>
     <p>Last updated: $(date -R)</p>
     <pre style="font-family: Courier New, monospace;">
-$(cd ~/code/finance/ && make monthly-budget "$@")
+$(cd ~/code/finance/ &&
+  make monthly-budget "$@" &&
+  make yearly-bs &&
+  make yearly-is &&
+  make yearly-cf
+)
     </pre>
   </body>
 </html>
